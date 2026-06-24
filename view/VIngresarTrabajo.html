@@ -1,0 +1,67 @@
+<?php include_once __DIR__ . '/../model/MInsertar.php'; ?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Trabajo - GestorPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/ext/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/css/style.css?v=3">
+</head>
+<body>
+    <?php include __DIR__ . '/layout/sidebar.html'; ?>
+    <div class="main-content">
+        <?php include __DIR__ . '/layout/topbar.html'; ?>
+        <div class="page-container">
+            <div class="page-header">
+                <h1>Registrar Trabajo</h1>
+            </div>
+
+            <?php
+            if (isset($_GET['msg']) && $_GET['msg'] === 'success') {
+                echo '<div class="alert alert-success bg-success-glow border-success text-success mb-4 p-3" style="border-radius: 10px;">✓ Operación realizada con éxito.</div>';
+            }
+            if (isset($_GET['error'])) {
+                echo '<div class="alert alert-danger bg-danger-glow border-danger text-danger mb-4 p-3" style="border-radius: 10px;">⚠️ ' . htmlspecialchars($_GET['error'], ENT_QUOTES, 'UTF-8') . '</div>';
+            }
+            ?>
+
+            <div class="section-panel" style="max-width: 500px;">
+                <form action="/PROYECTO_MUEBLES/controller/opciones.php?opc=insertar_trabajo&action=insertar_trabajo" method="POST" id="form-insert-trabajo-page">
+                    <input type="hidden" name="tipo" value="trabajo">
+                    <input type="hidden" name="redirect_to" value="/PROYECTO_MUEBLES/controller/opciones.php?opc=13">
+
+                    <div class="form-group mb-3">
+                        <label for="t_cliente_p">Cliente:</label>
+                        <select id="t_cliente_p" name="id_cliente" class="form-control" required>
+                            <option value="" disabled selected>Seleccione un cliente...</option>
+                            <?php renderListarClientes($conexion); ?>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="t_mueble_p">Mueble:</label>
+                        <select id="t_mueble_p" name="id_mueble" class="form-control" required>
+                            <option value="" disabled selected>Seleccione un mueble...</option>
+                            <?php renderListarMuebles($conexion); ?>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="t_fecha_p">Fecha de Trabajo:</label>
+                        <input type="date" id="t_fecha_p" name="fecha_trabajo" class="form-control" required value="<?php echo date('Y-m-d'); ?>">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="t_estado_p">Estado:</label>
+                        <select id="t_estado_p" name="estado" class="form-control">
+                            <?php renderListarEstados(); ?>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100">Guardar Trabajo</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/PROYECTO_MUEBLES/public/js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Cliente - GestorPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/ext/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/css/style.css?v=3">
+</head>
+<body>
+    <?php include __DIR__ . '/layout/sidebar.html'; ?>
+    <div class="main-content">
+        <?php include __DIR__ . '/layout/topbar.html'; ?>
+        <div class="page-container">
+            <div class="page-header">
+                <h1>Registrar Cliente</h1>
+            </div>
+
+            <?php
+            if (isset($_GET['msg']) && $_GET['msg'] === 'success') {
+                echo '<div class="alert alert-success bg-success-glow border-success text-success mb-4 p-3" style="border-radius: 10px;">✓ Operación realizada con éxito.</div>';
+            }
+            if (isset($_GET['error'])) {
+                echo '<div class="alert alert-danger bg-danger-glow border-danger text-danger mb-4 p-3" style="border-radius: 10px;">⚠️ ' . htmlspecialchars($_GET['error'], ENT_QUOTES, 'UTF-8') . '</div>';
+            }
+            ?>
+
+            <div class="section-panel" style="max-width: 500px;">
+                <form action="/PROYECTO_MUEBLES/controller/opciones.php?opc=insertar_cliente&action=insertar_cliente" method="POST" id="form-insert-cliente-page">
+                    <input type="hidden" name="tipo" value="cliente">
+                    <input type="hidden" name="redirect_to" value="/PROYECTO_MUEBLES/controller/opciones.php?opc=11">
+
+                    <div class="form-group mb-3">
+                        <label for="c_nombre_p">Nombre del Cliente:</label>
+                        <input type="text" id="c_nombre_p" name="nombre" class="form-control" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="c_telefono_p">Teléfono:</label>
+                        <input type="text" id="c_telefono_p" name="telefono" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100">Guardar Cliente</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/PROYECTO_MUEBLES/public/js/index.js"></script>
+</body>
+</html>

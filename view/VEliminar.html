@@ -1,0 +1,81 @@
+<?php include_once __DIR__ . '/../model/MEliminar.php'; ?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Datos - GestorPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/ext/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/css/style.css">
+</head>
+<body>
+    <?php include __DIR__ . '/layout/sidebar.html'; ?>
+    <div class="main-content">
+        <?php include __DIR__ . '/layout/topbar.html'; ?>
+        <div class="page-container anim-slide-up">
+            <div class="page-header">
+                <h1 style="color: var(--danger)">Eliminar Datos</h1>
+                <p>Eliminar registros del sistema. Ten cuidado, algunas acciones pueden estar limitadas por relaciones de base de datos o roles.</p>
+            </div>
+
+            <?php
+            if (isset($_GET['msg']) && $_GET['msg'] === 'success') {
+                echo '<div class="alert alert-success bg-success-glow border-success text-success mb-4 p-3" style="border-radius: 10px;">✓ Operación realizada con éxito.</div>';
+            }
+            if (isset($_GET['error'])) {
+                echo '<div class="alert alert-danger bg-danger-glow border-danger text-danger mb-4 p-3" style="border-radius: 10px;">⚠️ ' . htmlspecialchars($_GET['error'], ENT_QUOTES, 'UTF-8') . '</div>';
+            }
+            ?>
+
+            <div class="category-filters mb-4" style="display: flex; gap: 10px;">
+                <button class="btn btn-custom category-btn active" data-target="all" style="background-color: var(--danger); border-color: var(--danger);">Todos</button>
+                <button class="btn btn-secondary category-btn" data-target="trabajos">Trabajos</button>
+                <button class="btn btn-secondary category-btn" data-target="muebles">Muebles</button>
+                <button class="btn btn-secondary category-btn" data-target="clientes">Clientes</button>
+            </div>
+
+            <!-- Tabla Trabajos -->
+            <div class="section-panel" data-category="trabajos">
+                <h3 style="color: var(--danger)">Eliminar Trabajos Realizados</h3>
+                <?php renderEliminarTrabajos($conexion); ?>
+            </div>
+
+            <!-- Tabla Muebles -->
+            <div class="section-panel" data-category="muebles">
+                <h3 style="color: var(--danger)">Eliminar Muebles</h3>
+                <?php renderEliminarMuebles($conexion); ?>
+            </div>
+
+            <!-- Tabla Clientes -->
+            <div class="section-panel" data-category="clientes">
+                <h3 style="color: var(--danger)">Eliminar Clientes</h3>
+                <?php renderEliminarClientes($conexion); ?>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal confirmación eliminación -->
+    <div id="modal-confirm-delete" class="modal-overlay">
+        <div class="modal-container" style="max-width: 420px;">
+            <div class="modal-header">
+                <h5 class="modal-title">⚠️ Confirmar Eliminación</h5>
+                <button type="button" class="modal-close-btn" onclick="closeDeleteConfirmModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-delete-msg" style="color: var(--text-muted); margin-bottom: 12px;"></p>
+                <div id="confirm-delete-warning-box" class="alert alert-danger bg-danger-glow border-danger text-danger p-3" style="border-radius: 10px; display: none; align-items: flex-start; gap: 10px;">
+                    <span>⚠️</span>
+                    <span style="font-size: 0.88rem;">Esta acción es irreversible. Los datos eliminados no podrán ser recuperados.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteConfirmModal()">Cancelar</button>
+                <a id="confirm-delete-btn" href="#" class="btn btn-danger">Sí, Eliminar</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/PROYECTO_MUEBLES/public/js/index.js"></script>
+</body>
+</html>

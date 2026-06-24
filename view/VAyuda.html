@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda y Bienvenida - GestorPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/ext/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/css/style.css">
+    <style>
+        /* ── Hero welcome banner ── */
+        .help-hero {
+            text-align: center;
+            padding: 48px 24px 36px;
+            margin-bottom: 32px;
+            border-radius: 20px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(245,158,11,0.10) 0%, transparent 65%),
+                var(--glass-bg);
+            border: 1px solid var(--wood-border);
+            box-shadow: var(--shadow-premium), var(--shadow-inset);
+            position: relative;
+            overflow: hidden;
+        }
+        .help-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+        .help-hero-wave {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 14px;
+            animation: waveHand 2.2s ease-in-out infinite;
+            transform-origin: 70% 70%;
+        }
+        @keyframes waveHand {
+            0%   { transform: rotate(0deg); }
+            10%  { transform: rotate(14deg); }
+            20%  { transform: rotate(-8deg); }
+            30%  { transform: rotate(14deg); }
+            40%  { transform: rotate(-4deg); }
+            50%  { transform: rotate(10deg); }
+            60%  { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .help-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .help-hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ── Card grid ── */
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 900px) {
+            .help-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── Individual cards ── */
+        .help-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--wood-border);
+            border-radius: 18px;
+            padding: 32px 28px 28px;
+            box-shadow: var(--shadow-md), var(--shadow-inset);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .help-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--accent);
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        .help-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245,158,11,0.35);
+            box-shadow: var(--shadow-premium), 0 0 30px rgba(245,158,11,0.08);
+        }
+        .help-card:hover::before { opacity: 1; }
+
+        .help-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .help-card-icon {
+            font-size: 1.6rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(245,158,11,0.08);
+            border: 1px solid rgba(245,158,11,0.15);
+            border-radius: 14px;
+            flex-shrink: 0;
+        }
+        .help-card-header h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        /* ── Step list (Getting started) ── */
+        .help-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            counter-reset: step;
+        }
+        .help-steps li {
+            position: relative;
+            padding: 12px 0 12px 46px;
+            border-bottom: 1px solid rgba(245,158,11,0.06);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+            counter-increment: step;
+        }
+        .help-steps li:last-child { border-bottom: none; }
+        .help-steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0; top: 12px;
+            width: 30px; height: 30px;
+            background: rgba(245,158,11,0.10);
+            border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--accent);
+        }
+        .help-steps li strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* ── FAQ accordion ── */
+        .faq-item { border-bottom: 1px solid rgba(245,158,11,0.06); }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            cursor: pointer;
+            user-select: none;
+            gap: 12px;
+        }
+        .faq-question span {
+            color: var(--text-main);
+            font-size: 0.93rem;
+            font-weight: 500;
+            flex: 1;
+        }
+        .faq-arrow {
+            width: 20px; height: 20px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+            color: var(--accent);
+        }
+        .faq-item.open .faq-arrow { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0 0 0 4px;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding: 0 0 14px 4px;
+        }
+        .faq-answer p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+        .faq-answer .faq-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .faq-status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .faq-status-dot.pending   { background: #f59e0b; }
+        .faq-status-dot.progress  { background: #3b82f6; }
+        .faq-status-dot.done      { background: #22c55e; }
+
+        /* ── Tips list ── */
+        .help-tips {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .help-tips li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(245,158,11,0.06);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+        .help-tips li:last-child { border-bottom: none; }
+        .tip-check {
+            width: 22px; height: 22px;
+            flex-shrink: 0;
+            background: rgba(34,197,94,0.10);
+            border: 1px solid rgba(34,197,94,0.2);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+        .tip-check svg {
+            width: 12px; height: 12px;
+            color: #22c55e;
+        }
+
+        /* ── Roles section ── */
+        .role-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(245,158,11,0.06);
+        }
+        .role-row:last-child { border-bottom: none; }
+        .role-badge {
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            min-width: 130px;
+            text-align: center;
+        }
+        .role-badge.admin {
+            background: rgba(245,158,11,0.12);
+            border: 1px solid rgba(245,158,11,0.25);
+            color: var(--accent);
+        }
+        .role-badge.user {
+            background: rgba(59,130,246,0.10);
+            border: 1px solid rgba(59,130,246,0.2);
+            color: #60a5fa;
+        }
+        .role-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <?php include __DIR__ . '/layout/sidebar.html'; ?>
+    <div class="main-content">
+        <?php include __DIR__ . '/layout/topbar.html'; ?>
+        <div class="page-container anim-slide-up">
+
+            <!-- Hero Welcome Banner -->
+            <div class="help-hero">
+                <span class="help-hero-wave">👋</span>
+                <h1>Bienvenido a GestorPro</h1>
+                <p>Todo lo que necesitas para administrar y dar seguimiento a las actividades del taller desde un solo lugar.</p>
+            </div>
+
+            <!-- 4 Main Cards -->
+            <div class="help-grid">
+
+                <!-- Card 1: Getting Started -->
+                <div class="help-card">
+                    <div class="help-card-header">
+                        <div class="help-card-icon">🚀</div>
+                        <h4>Comenzar a Utilizar GestorPro</h4>
+                    </div>
+                    <ol class="help-steps">
+                        <li><strong>Registrar Clientes</strong> — Añade la información de tus clientes para mantener un historial organizado.</li>
+                        <li><strong>Registrar Muebles</strong> — Ingresa los muebles fabricados junto con sus características y precios.</li>
+                        <li><strong>Crear Órdenes de Trabajo</strong> — Asocia clientes y muebles para registrar cada proyecto.</li>
+                        <li><strong>Dar Seguimiento</strong> — Actualiza el estado de las órdenes hasta completar el trabajo.</li>
+                    </ol>
+                </div>
+
+                <!-- Card 2: FAQ -->
+                <div class="help-card">
+                    <div class="help-card-header">
+                        <div class="help-card-icon">❓</div>
+                        <h4>Preguntas Frecuentes</h4>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                                <span>¿Por qué no puedo eliminar un registro?</span>
+                                <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Algunos registros están vinculados a información importante del sistema. Primero debes eliminar los elementos dependientes.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                                <span>¿Qué significan los estados de trabajo?</span>
+                                <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-status"><span class="faq-status-dot pending"></span> <strong>Pendiente:</strong>&nbsp;El trabajo aún no ha iniciado.</div>
+                                <div class="faq-status"><span class="faq-status-dot progress"></span> <strong>En Progreso:</strong>&nbsp;El trabajo se encuentra en fabricación.</div>
+                                <div class="faq-status"><span class="faq-status-dot done"></span> <strong>Finalizado:</strong>&nbsp;El trabajo ha sido completado.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                                <span>¿Puedo modificar información registrada?</span>
+                                <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Sí, mediante la opción <strong>«Modificar»</strong> disponible en el menú lateral de navegación.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                                <span>¿Por qué algunas opciones no aparecen?</span>
+                                <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Las funciones disponibles dependen del rol asignado a tu cuenta de usuario.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Best Practices -->
+                <div class="help-card">
+                    <div class="help-card-header">
+                        <div class="help-card-icon">💡</div>
+                        <h4>Buenas Prácticas</h4>
+                    </div>
+                    <ul class="help-tips">
+                        <li>
+                            <span class="tip-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                            Verifica la información antes de guardarla.
+                        </li>
+                        <li>
+                            <span class="tip-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                            Mantén actualizados los estados de las órdenes.
+                        </li>
+                        <li>
+                            <span class="tip-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                            Utiliza datos completos y claros al registrar.
+                        </li>
+                        <li>
+                            <span class="tip-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                            Evita crear registros duplicados.
+                        </li>
+                        <li>
+                            <span class="tip-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                            Consulta los reportes periódicamente.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: System Roles -->
+                <div class="help-card">
+                    <div class="help-card-header">
+                        <div class="help-card-icon">🔑</div>
+                        <h4>Roles del Sistema</h4>
+                    </div>
+                    <div class="role-row">
+                        <span class="role-badge admin">Administrador</span>
+                        <span class="role-desc">Acceso completo a la gestión del sistema: registrar, modificar, eliminar, generar reportes y administrar usuarios.</span>
+                    </div>
+                    <div class="role-row">
+                        <span class="role-badge user">Operario / Cliente</span>
+                        <span class="role-desc">Acceso a las funciones permitidas según sus permisos: consultar datos, buscar registros y ver la ayuda.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/PROYECTO_MUEBLES/public/js/index.js"></script>
+</body>
+</html>
