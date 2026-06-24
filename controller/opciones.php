@@ -7,13 +7,14 @@ $Oop = $_GET['opc'] ?? '';
 
 // Redirigir a login si no hay sesión activa (excepto para la operación login)
 if (!isset($_SESSION['user_id']) && $Oop !== 'login' && $Oop !== 'registrar') {
-    header('Location: /PROYECTO_MUEBLES/controller/opciones.php?opc=login');
+    header('Location: opciones.php?opc=login');
     exit;
 }
 
 require_once '../config/Cconexion.php';
 $conexion = Conexion::conectar();
 $rol = $_SESSION['rol'] ?? '';
+$BASE_URL = '../';
 
 switch ($Oop) {
     case 'login':
@@ -27,7 +28,7 @@ switch ($Oop) {
 
     case 'logout':
         session_destroy();
-        header('Location: /PROYECTO_MUEBLES/controller/opciones.php?opc=login');
+        header('Location: opciones.php?opc=login');
         exit;
 
     case '11':
@@ -118,7 +119,7 @@ switch ($Oop) {
     case 'cambiar_rol_usuario':
         if ($rol !== 'administrador') {
             $_SESSION['error'] = "Acceso denegado. Solo administradores pueden cambiar roles.";
-            header('Location: /PROYECTO_MUEBLES/controller/opciones.php?opc=8');
+            header('Location: opciones.php?opc=8');
             exit;
         }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -141,7 +142,7 @@ switch ($Oop) {
                 $_SESSION['error'] = $e->getMessage();
             }
         }
-        header('Location: /PROYECTO_MUEBLES/controller/opciones.php?opc=8');
+        header('Location: opciones.php?opc=8');
         exit;
 
     default:

@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['user_id'])) {
-    header('Location: /PROYECTO_MUEBLES/controller/opciones.php?opc=login');
+    header('Location: controller/opciones.php?opc=login');
     exit;
 }
 
@@ -10,6 +10,7 @@ include_once 'model/MReportes.php';
 
 $conexion = Conexion::conectar();
 $rol = $_SESSION['rol'] ?? '';
+$BASE_URL = '';
 
 // Carga de datos utilizando métodos de modelos (cero consultas SQL directas)
 $contadores = obtenerContadoresGenerales($conexion);
@@ -26,8 +27,8 @@ $recientes = obtenerTrabajosRecientes($conexion, 5);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Principal - GestorPro</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/ext/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/css/style.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="public/ext/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="public/css/style.css?v=<?= time() ?>">
 </head>
 <body>
     
@@ -150,7 +151,7 @@ $recientes = obtenerTrabajosRecientes($conexion, 5);
                         </div>
                     </div>
                     <?php if($rol === 'administrador'): ?>
-                    <a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=13" class="btn btn-custom w-100" style="margin-top: 20px; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                    <a href="controller/opciones.php?opc=13" class="btn btn-custom w-100" style="margin-top: 20px; text-decoration: none; display: flex; align-items: center; justify-content: center;">
                         🔨 Nuevo Trabajo
                     </a>
                     <?php endif; ?>
@@ -198,7 +199,7 @@ $recientes = obtenerTrabajosRecientes($conexion, 5);
                     <h4>No hay trabajos recientes</h4>
                     <p>Registra las tareas de carpintería y fabricación de muebles para comenzar a ver las estadísticas.</p>
                     <?php if($rol === 'administrador'): ?>
-                        <a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=13" class="btn btn-custom" style="text-decoration: none;">Crear Primer Trabajo</a>
+                        <a href="controller/opciones.php?opc=13" class="btn btn-custom" style="text-decoration: none;">Crear Primer Trabajo</a>
                     <?php endif; ?>
                 </div>
                 <?php endif; ?>
@@ -206,6 +207,6 @@ $recientes = obtenerTrabajosRecientes($conexion, 5);
         </div>
     </div>
     
-    <script src="/PROYECTO_MUEBLES/public/js/index.js"></script>
+    <script src="public/js/index.js"></script>
 </body>
 </html>

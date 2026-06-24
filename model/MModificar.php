@@ -35,7 +35,7 @@ function renderModificarTrabajos($conexion) {
             echo '<td><span class="badge badge-' . $badge . '">' . htmlspecialchars($t['estado'], ENT_QUOTES, 'UTF-8') . '</span></td>';
             echo '<td>' . htmlspecialchars($t['cliente'], ENT_QUOTES, 'UTF-8') . '</td>';
             echo '<td>' . htmlspecialchars($t['mueble'], ENT_QUOTES, 'UTF-8') . '</td>';
-            echo '<td><a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4&edit_trabajo=' . htmlspecialchars($t['id_trabajo'], ENT_QUOTES, 'UTF-8') . '" class="btn btn-sm btn-custom">🖊️</a></td>';
+            echo '<td><a href="opciones.php?opc=4&edit_trabajo=' . htmlspecialchars($t['id_trabajo'], ENT_QUOTES, 'UTF-8') . '" class="btn btn-sm btn-custom">🖊️</a></td>';
             echo '</tr>';
         }
         echo '</tbody></table></div>';
@@ -58,7 +58,7 @@ function renderModificarMuebles($conexion) {
         echo '<div class="table-responsive"><table class="table"><thead><tr><th>ID</th><th>Mueble</th><th>Material</th><th>Precio</th><th>Acción</th></tr></thead><tbody>';
         foreach ($muebles as $m) {
             echo '<tr><td>#' . htmlspecialchars($m['id_mueble'], ENT_QUOTES, 'UTF-8') . '</td><td>' . htmlspecialchars($m['nombre_mueble'], ENT_QUOTES, 'UTF-8') . '</td><td>' . htmlspecialchars($m['material'], ENT_QUOTES, 'UTF-8') . '</td><td>$' . htmlspecialchars(number_format($m['precio'], 2), ENT_QUOTES, 'UTF-8') . '</td>';
-            echo '<td><a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4&edit_mueble=' . htmlspecialchars($m['id_mueble'], ENT_QUOTES, 'UTF-8') . '" class="btn btn-sm btn-custom">🖊️</a></td></tr>';
+            echo '<td><a href="opciones.php?opc=4&edit_mueble=' . htmlspecialchars($m['id_mueble'], ENT_QUOTES, 'UTF-8') . '" class="btn btn-sm btn-custom">🖊️</a></td></tr>';
         }
         echo '</tbody></table></div>';
     }
@@ -80,7 +80,7 @@ function renderModificarClientes($conexion) {
         echo '<div class="table-responsive"><table class="table"><thead><tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Acción</th></tr></thead><tbody>';
         foreach ($clientes as $c) {
             echo '<tr><td>#' . htmlspecialchars($c['id_cliente'], ENT_QUOTES, 'UTF-8') . '</td><td>' . htmlspecialchars($c['nombre'], ENT_QUOTES, 'UTF-8') . '</td><td>' . htmlspecialchars($c['telefono'], ENT_QUOTES, 'UTF-8') . '</td>';
-            echo '<td><a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4&edit_cliente=' . htmlspecialchars($c['id_cliente'], ENT_QUOTES, 'UTF-8') . '" class="btn btn-sm btn-custom">🖊️</a></td></tr>';
+            echo '<td><a href="opciones.php?opc=4&edit_cliente=' . htmlspecialchars($c['id_cliente'], ENT_QUOTES, 'UTF-8') . '" class="btn btn-sm btn-custom">🖊️</a></td></tr>';
         }
         echo '</tbody></table></div>';
     }
@@ -126,13 +126,13 @@ function renderModificarModal($conexion) {
             <div class="modal-container">
                 <div class="modal-header">
                     <h5 class="modal-title">✎ Editar Cliente</h5>
-                    <a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4" class="modal-close-btn" style="text-decoration:none;">&times;</a>
+                    <a href="opciones.php?opc=4" class="modal-close-btn" style="text-decoration:none;">&times;</a>
                 </div>
-                <form method="POST" action="/PROYECTO_MUEBLES/controller/opciones.php?opc=modificar" id="form-edit-cliente">
+                <form method="POST" action="opciones.php?opc=modificar" id="form-edit-cliente">
                     <div class="modal-body">
                         <input type="hidden" name="tipo" value="cliente">
                         <input type="hidden" name="id_cliente" value="<?php echo htmlspecialchars($edit_cliente_data['id_cliente'], ENT_QUOTES, 'UTF-8'); ?>">
-                        <input type="hidden" name="redirect_to" value="/PROYECTO_MUEBLES/controller/opciones.php?opc=4">
+                        <input type="hidden" name="redirect_to" value="opciones.php?opc=4">
                         <div class="form-floating">
                             <input type="text" id="edit_c_nombre" name="nombre" class="form-control" value="<?php echo htmlspecialchars($edit_cliente_data['nombre'], ENT_QUOTES, 'UTF-8'); ?>" placeholder=" " required>
                             <label for="edit_c_nombre">Nombre del Cliente</label>
@@ -143,7 +143,7 @@ function renderModificarModal($conexion) {
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4" class="btn btn-secondary">Cancelar</a>
+                        <a href="opciones.php?opc=4" class="btn btn-secondary">Cancelar</a>
                         <button type="submit" class="btn btn-custom">Actualizar Cliente</button>
                     </div>
                 </form>
@@ -156,13 +156,13 @@ function renderModificarModal($conexion) {
             <div class="modal-container">
                 <div class="modal-header">
                     <h5 class="modal-title">✎ Editar Mueble</h5>
-                    <a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4" class="modal-close-btn" style="text-decoration:none;">&times;</a>
+                    <a href="opciones.php?opc=4" class="modal-close-btn" style="text-decoration:none;">&times;</a>
                 </div>
-                <form method="POST" action="/PROYECTO_MUEBLES/controller/opciones.php?opc=modificar" id="form-edit-mueble">
+                <form method="POST" action="opciones.php?opc=modificar" id="form-edit-mueble">
                     <div class="modal-body">
                         <input type="hidden" name="tipo" value="mueble">
                         <input type="hidden" name="id_mueble" value="<?php echo htmlspecialchars($edit_mueble_data['id_mueble'], ENT_QUOTES, 'UTF-8'); ?>">
-                        <input type="hidden" name="redirect_to" value="/PROYECTO_MUEBLES/controller/opciones.php?opc=4">
+                        <input type="hidden" name="redirect_to" value="opciones.php?opc=4">
                         <div class="form-floating">
                             <input type="text" id="edit_m_nombre" name="nombre_mueble" class="form-control" value="<?php echo htmlspecialchars($edit_mueble_data['nombre_mueble'], ENT_QUOTES, 'UTF-8'); ?>" placeholder=" " required>
                             <label for="edit_m_nombre">Nombre del Mueble</label>
@@ -177,7 +177,7 @@ function renderModificarModal($conexion) {
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4" class="btn btn-secondary">Cancelar</a>
+                        <a href="opciones.php?opc=4" class="btn btn-secondary">Cancelar</a>
                         <button type="submit" class="btn btn-custom">Actualizar Mueble</button>
                     </div>
                 </form>
@@ -199,13 +199,13 @@ function renderModificarModal($conexion) {
             <div class="modal-container">
                 <div class="modal-header">
                     <h5 class="modal-title">✎ Editar Trabajo</h5>
-                    <a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4" class="modal-close-btn" style="text-decoration:none;">&times;</a>
+                    <a href="opciones.php?opc=4" class="modal-close-btn" style="text-decoration:none;">&times;</a>
                 </div>
-                <form method="POST" action="/PROYECTO_MUEBLES/controller/opciones.php?opc=modificar" id="form-edit-trabajo">
+                <form method="POST" action="opciones.php?opc=modificar" id="form-edit-trabajo">
                     <div class="modal-body">
                         <input type="hidden" name="tipo" value="trabajo">
                         <input type="hidden" name="id_trabajo" value="<?php echo htmlspecialchars($edit_trabajo_data['id_trabajo'], ENT_QUOTES, 'UTF-8'); ?>">
-                        <input type="hidden" name="redirect_to" value="/PROYECTO_MUEBLES/controller/opciones.php?opc=4">
+                        <input type="hidden" name="redirect_to" value="opciones.php?opc=4">
                         <div class="form-floating">
                             <select id="edit_t_cliente" name="id_cliente" class="form-control" required>
                                 <?php
@@ -245,7 +245,7 @@ function renderModificarModal($conexion) {
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <a href="/PROYECTO_MUEBLES/controller/opciones.php?opc=4" class="btn btn-secondary">Cancelar</a>
+                        <a href="opciones.php?opc=4" class="btn btn-secondary">Cancelar</a>
                         <button type="submit" class="btn btn-custom">Actualizar Trabajo</button>
                     </div>
                 </form>
@@ -263,7 +263,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['opc']) && $_GET['opc']
     }
 
     $tipo     = $_POST['tipo'] ?? '';
-    $redirect = $_POST['redirect_to'] ?? '/PROYECTO_MUEBLES/controller/opciones.php?opc=4';
+    $redirect = $_POST['redirect_to'] ?? 'opciones.php?opc=4';
     $sep      = (strpos($redirect, '?') !== false) ? '&' : '?';
 
     try {

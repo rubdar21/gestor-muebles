@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Taller de Carpintería - Iniciar Sesión</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/ext/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../public/ext/bootstrap/css/bootstrap.min.css">
     <style>
         :root {
             --accent: #f59e0b;
@@ -47,7 +47,7 @@
         }
         .login-brand {
             width: 42%;
-            background: linear-gradient(180deg, rgba(14,8,4,0.7) 0%, rgba(14,8,4,0.95) 100%), url('/PROYECTO_MUEBLES/public/img/woodwork_banner.png');
+            background: linear-gradient(180deg, rgba(14,8,4,0.7) 0%, rgba(14,8,4,0.95) 100%), url('../public/img/woodwork_banner.png');
             background-size: cover; background-position: center;
             border-right: 1px solid var(--wood-border);
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -213,7 +213,7 @@
                     <?php unset($_SESSION['registro_ok']); ?>
                 <?php endif; ?>
 
-                <form action="/PROYECTO_MUEBLES/controller/opciones.php?opc=login" method="POST" id="form-login">
+                <form action="../controller/opciones.php?opc=login" method="POST" id="form-login">
                     <label for="username">Usuario</label>
                     <div class="input-wrapper">
                         <span class="input-icon">👤</span>
@@ -247,7 +247,7 @@
                     <?php unset($_SESSION['registro_error']); ?>
                 <?php endif; ?>
 
-                <form action="/PROYECTO_MUEBLES/controller/opciones.php?opc=registrar" method="POST" id="form-register">
+                <form action="../controller/opciones.php?opc=registrar" method="POST" id="form-register">
                     <div class="form-row">
                         <div class="form-col">
                             <label for="reg-nombre">Nombre</label>
@@ -296,7 +296,7 @@
         </div>
     </div>
 
-    <script src="/PROYECTO_MUEBLES/public/js/index.js"></script>
+    <script src="../public/js/index.js"></script>
     <script>
         // Auto-switch to registro tab if there's a registration error or URL param
         (function() {

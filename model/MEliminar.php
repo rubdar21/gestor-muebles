@@ -35,7 +35,7 @@ function renderEliminarTrabajos($conexion) {
             echo '<td><span class="badge badge-' . $badge . '">' . htmlspecialchars($t['estado'], ENT_QUOTES, 'UTF-8') . '</span></td>';
             echo '<td>' . htmlspecialchars($t['cliente'], ENT_QUOTES, 'UTF-8') . '</td>';
             echo '<td>' . htmlspecialchars($t['mueble'], ENT_QUOTES, 'UTF-8') . '</td>';
-            echo '<td><a href="#" onclick="customConfirmDelete(\'/PROYECTO_MUEBLES/controller/opciones.php?opc=eliminar&del_trabajo=' . $t['id_trabajo'] . '\', \'trabajo\'); return false;" class="btn btn-sm btn-danger">🗑️</a></td>';
+            echo '<td><a href="#" onclick="customConfirmDelete(\'opciones.php?opc=eliminar&del_trabajo=' . $t['id_trabajo'] . '\', \'trabajo\'); return false;" class="btn btn-sm btn-danger">🗑️</a></td>';
             echo '</tr>';
         }
         echo '</tbody></table></div>';
@@ -58,7 +58,7 @@ function renderEliminarMuebles($conexion) {
         echo '<div class="table-responsive"><table class="table"><thead><tr><th>ID</th><th>Mueble</th><th>Material</th><th>Precio</th><th>Acción</th></tr></thead><tbody>';
         foreach ($muebles as $m) {
             echo '<tr><td>#' . htmlspecialchars($m['id_mueble'], ENT_QUOTES, 'UTF-8') . '</td><td>' . htmlspecialchars($m['nombre_mueble'], ENT_QUOTES, 'UTF-8') . '</td><td>' . htmlspecialchars($m['material'], ENT_QUOTES, 'UTF-8') . '</td><td>$' . htmlspecialchars(number_format($m['precio'], 2), ENT_QUOTES, 'UTF-8') . '</td>';
-            echo '<td><a href="#" onclick="customConfirmDelete(\'/PROYECTO_MUEBLES/controller/opciones.php?opc=eliminar&del_mueble=' . $m['id_mueble'] . '\', \'mueble\'); return false;" class="btn btn-sm btn-danger">🗑️</a></td></tr>';
+            echo '<td><a href="#" onclick="customConfirmDelete(\'opciones.php?opc=eliminar&del_mueble=' . $m['id_mueble'] . '\', \'mueble\'); return false;" class="btn btn-sm btn-danger">🗑️</a></td></tr>';
         }
         echo '</tbody></table></div>';
     }
@@ -80,7 +80,7 @@ function renderEliminarClientes($conexion) {
         echo '<div class="table-responsive"><table class="table"><thead><tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Acción</th></tr></thead><tbody>';
         foreach ($clientes as $c) {
             echo '<tr><td>#' . htmlspecialchars($c['id_cliente'], ENT_QUOTES, 'UTF-8') . '</td><td>' . htmlspecialchars($c['nombre'], ENT_QUOTES, 'UTF-8') . '</td><td>' . htmlspecialchars($c['telefono'], ENT_QUOTES, 'UTF-8') . '</td>';
-            echo '<td><a href="#" onclick="customConfirmDelete(\'/PROYECTO_MUEBLES/controller/opciones.php?opc=eliminar&del_cliente=' . $c['id_cliente'] . '\', \'cliente\'); return false;" class="btn btn-sm btn-danger">🗑️</a></td></tr>';
+            echo '<td><a href="#" onclick="customConfirmDelete(\'opciones.php?opc=eliminar&del_cliente=' . $c['id_cliente'] . '\', \'cliente\'); return false;" class="btn btn-sm btn-danger">🗑️</a></td></tr>';
         }
         echo '</tbody></table></div>';
     }
@@ -92,7 +92,7 @@ if (isset($_GET['opc']) && $_GET['opc'] === 'eliminar') {
     if ($rol !== 'administrador') {
         die("Acceso denegado.");
     }
-    $redirect = '/PROYECTO_MUEBLES/controller/opciones.php?opc=3';
+    $redirect = 'opciones.php?opc=3';
 
     try {
         if (isset($_GET['del_trabajo'])) {

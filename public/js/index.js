@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     closeDeleteConfirmModal();
                 } else if (id === 'edit-cliente' || id === 'edit-mueble' || id === 'edit-trabajo') {
                     // Go back
-                    window.location.href = '/PROYECTO_MUEBLES/controller/opciones.php?opc=4';
+                    window.location.href = 'opciones.php?opc=4';
                 } else {
                     closeModal(id);
                 }
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (id === 'confirm-delete') {
                     closeDeleteConfirmModal();
                 } else if (id === 'edit-cliente' || id === 'edit-mueble' || id === 'edit-trabajo') {
-                    window.location.href = '/PROYECTO_MUEBLES/controller/opciones.php?opc=4';
+                    window.location.href = 'opciones.php?opc=4';
                 } else {
                     closeModal(id);
                 }

@@ -93,11 +93,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         registrarUsuario($nombre, $apellido, $password);
 
         $_SESSION['registro_ok'] = '✓ ¡Registro exitoso! Ahora puedes iniciar sesión.';
-        header('Location: /PROYECTO_MUEBLES/controller/opciones.php?opc=login');
+        header('Location: ../controller/opciones.php?opc=login');
         exit;
     } catch (Exception $e) {
         $_SESSION['registro_error'] = '⚠️ ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8');
-        header('Location: /PROYECTO_MUEBLES/controller/opciones.php?opc=login&tab=registro');
+        header('Location: ../controller/opciones.php?opc=login&tab=registro');
         exit;
     }
 }

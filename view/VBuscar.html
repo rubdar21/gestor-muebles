@@ -16,8 +16,8 @@ $display_mueble    = ($tipo_busqueda === 'mueble') ? 'block' : 'none';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buscar Datos - GestorPro</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/ext/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/css/style.css">
+    <link rel="stylesheet" href="../public/ext/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../public/css/style.css">
 </head>
 <body>
     <?php include __DIR__ . '/layout/sidebar.html'; ?>
@@ -37,7 +37,7 @@ $display_mueble    = ($tipo_busqueda === 'mueble') ? 'block' : 'none';
 
             <!-- Panel de Clientes -->
             <div class="section-panel" data-category="clientes" style="display: <?php echo $display_cliente; ?>;">
-                <form method="GET" action="/PROYECTO_MUEBLES/controller/opciones.php" class="d-flex gap-3 align-items-center mb-4" style="max-width: 500px;">
+                <form method="GET" action="../controller/opciones.php" class="d-flex gap-3 align-items-center mb-4" style="max-width: 500px;">
                     <input type="hidden" name="opc" value="5">
                     <input type="hidden" name="tipo_busqueda" value="cliente">
                     <div class="form-floating flex-grow-1 mb-0">
@@ -51,7 +51,7 @@ $display_mueble    = ($tipo_busqueda === 'mueble') ? 'block' : 'none';
 
             <!-- Panel de Trabajos -->
             <div class="section-panel" data-category="trabajos" style="display: <?php echo $display_trabajo; ?>;">
-                <form method="GET" action="/PROYECTO_MUEBLES/controller/opciones.php" class="d-flex gap-3 align-items-center mb-4" style="max-width: 500px;">
+                <form method="GET" action="../controller/opciones.php" class="d-flex gap-3 align-items-center mb-4" style="max-width: 500px;">
                     <input type="hidden" name="opc" value="5">
                     <input type="hidden" name="tipo_busqueda" value="trabajo">
                     <div class="form-floating flex-grow-1 mb-0">
@@ -65,7 +65,7 @@ $display_mueble    = ($tipo_busqueda === 'mueble') ? 'block' : 'none';
 
             <!-- Panel de Muebles -->
             <div class="section-panel" data-category="muebles" style="display: <?php echo $display_mueble; ?>;">
-                <form method="GET" action="/PROYECTO_MUEBLES/controller/opciones.php" class="d-flex gap-3 align-items-center mb-4" style="max-width: 500px;">
+                <form method="GET" action="../controller/opciones.php" class="d-flex gap-3 align-items-center mb-4" style="max-width: 500px;">
                     <input type="hidden" name="opc" value="5">
                     <input type="hidden" name="tipo_busqueda" value="mueble">
                     <div class="form-floating flex-grow-1 mb-0">
@@ -79,6 +79,6 @@ $display_mueble    = ($tipo_busqueda === 'mueble') ? 'block' : 'none';
         </div>
     </div>
 
-    <script src="/PROYECTO_MUEBLES/public/js/index.js"></script>
+    <script src="../public/js/index.js"></script>
 </body>
 </html>

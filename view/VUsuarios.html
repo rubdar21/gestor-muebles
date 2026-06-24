@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Usuarios - GestorPro</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/ext/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/PROYECTO_MUEBLES/public/css/style.css">
+    <link rel="stylesheet" href="../public/ext/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../public/css/style.css">
 </head>
 <body>
     <?php include __DIR__ . '/layout/sidebar.html'; ?>
@@ -81,7 +81,7 @@
                     <h5 class="modal-title" style="color: var(--text-main);">Cambiar Rol de Usuario</h5>
                     <button type="button" class="btn-close" style="filter: invert(1);" onclick="cerrarModal()"></button>
                 </div>
-                <form method="POST" action="/PROYECTO_MUEBLES/controller/opciones.php?opc=cambiar_rol_usuario">
+                <form method="POST" action="../controller/opciones.php?opc=cambiar_rol_usuario">
                     <div class="modal-body" style="padding: 20px; color: var(--text-main);">
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label style="display: block; margin-bottom: 6px; color: var(--text-muted); font-size: 13px;">Usuario:</label>
@@ -106,7 +106,7 @@
         </div>
     </div>
 
-    <script src="/PROYECTO_MUEBLES/public/js/index.js"></script>
+    <script src="../public/js/index.js"></script>
     <script>
         function abrirModalCambiarRol(usuarioId, username, rolActual) {
             document.getElementById('usuarioId').value = usuarioId;
